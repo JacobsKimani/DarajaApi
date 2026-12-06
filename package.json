@@ -1,0 +1,23 @@
+{
+  "name": "daraja-stk-push-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A full-stack Safaricom Daraja M-Pesa Express (STK Push) demo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.45.4",
+    "express": "^4.21.2",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.4"
+  }
+}
