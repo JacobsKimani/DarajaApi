@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#087f5b">
+    <title>M-Pesa checkout demo</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <div>
+          <p class="eyebrow">DARAJA 3.0 · M-PESA EXPRESS</p>
+          <h1>M-Pesa checkout</h1>
+        </div>
+      </header>
+
+      <section class="checkout-card" aria-labelledby="checkout-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">PAYMENT REQUEST</p>
+            <h2 id="checkout-title">Pay with M-Pesa</h2>
+          </div>
+          <span class="secure-badge"><span aria-hidden="true">●</span> Secure prompt</span>
+        </div>
+
+        <p class="intro">Enter your details and we’ll send a payment prompt to your phone. Approve it using your M-Pesa PIN.</p>
+
+        <form id="payment-form">
+          <label for="phone">M-Pesa phone number</label>
+          <div class="input-wrap phone-wrap">
+            <span aria-hidden="true">🇰🇪</span>
+            <input id="phone" name="phoneNumber" type="tel" inputmode="tel" autocomplete="tel"
+              placeholder="0712 345 678" required>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="amount">Amount (KES)</label>
+              <div class="input-wrap amount-wrap">
+                <span aria-hidden="true">KES</span>
+                <input id="amount" name="amount" type="number" min="1" step="1" placeholder="100" required>
+              </div>
+            </div>
+            <div>
+              <label for="transactionType">Pay to</label>
+              <select id="transactionType" name="transactionType">
+                <option value="CustomerPayBillOnline">Pay Bill</option>
+                <option value="CustomerBuyGoodsOnline">Buy Goods / Till</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="reference">Account reference <span class="field-note">up to 12 characters</span></label>
+          <input id="reference" name="accountReference" type="text" maxlength="12" placeholder="ORDER123" required>
+
+          <label for="description">Description <span class="field-note">optional, up to 13 characters</span></label>
+          <input id="description" name="transactionDesc" type="text" maxlength="13" placeholder="Order payment">
+
+          <button id="submit-button" type="submit">
+            <span>Send payment prompt</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <div id="payment-status" class="status" role="status" aria-live="polite" hidden></div>
+        <p class="fine-print">A payment is only marked complete after Safaricom sends a successful callback.</p>
+      </section>
+
+      <footer>Payments are processed by Safaricom M-Pesa. Never share your PIN.</footer>
+    </main>
+
+    <div id="polling-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="polling-title" hidden>
+      <div class="modal-card">
+        <div class="modal-icon modal-icon-pending" aria-hidden="true">
+          <span class="spinner"></span>
+        </div>
+        <p class="eyebrow modal-eyebrow">TRANSACTION POLLING</p>
+        <h2 id="polling-title">Sending payment request</h2>
+        <p id="polling-message" class="modal-message">Connecting to Safaricom M-Pesa…</p>
+
+        <dl class="modal-details" id="polling-details" hidden>
+          <div>
+            <dt>Amount</dt>
+            <dd id="polling-amount"></dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd id="polling-phone"></dd>
+          </div>
+          <div>
+            <dt>Reference</dt>
+            <dd id="polling-reference"></dd>
+          </div>
+        </dl>
+
+        <div class="modal-actions">
+          <button id="polling-check-button" type="button" class="btn-secondary" hidden>Check status now</button>
+          <button id="polling-cancel-button" type="button" class="btn-ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="result-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+      <div class="modal-card" id="result-card" data-state="paid">
+        <div class="modal-icon" id="result-icon" aria-hidden="true">✓</div>
+        <p class="eyebrow modal-eyebrow" id="result-eyebrow">TRANSACTION COMPLETE</p>
+        <h2 id="result-title">Payment successful</h2>
+        <p id="result-message" class="modal-message"></p>
+
+        <dl class="modal-details" id="result-details" hidden>
+          <div>
+            <dt>Amount</dt>
+            <dd id="result-amount"></dd>
+          </div>
+          <div>
+            <dt>Reference</dt>
+            <dd id="result-reference"></dd>
+          </div>
+          <div id="result-receipt-row" hidden>
+            <dt>M-Pesa receipt</dt>
+            <dd id="result-receipt"></dd>
+          </div>
+        </dl>
+
+        <div class="modal-actions">
+          <button id="result-primary-button" type="button" class="btn-primary">Done</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

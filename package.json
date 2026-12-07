@@ -6,12 +6,16 @@
   "description": "A full-stack Safaricom Daraja M-Pesa Express (STK Push) demo",
   "main": "server.js",
   "scripts": {
+    "dev": "node server.js",
     "start": "node server.js",
+    "build": "sh -c 'for f in server.js drizzle.config.js public/*.js src/*.js src/*/*.js; do node --check \"$f\" || exit 1; done'",
+    "lint": "sh -c 'for f in server.js drizzle.config.js public/*.js src/*.js src/*/*.js; do node --check \"$f\" || exit 1; done'",
     "test": "node --test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
+    "@ngrok/ngrok": "^1.8.1",
     "dotenv": "^16.4.7",
     "drizzle-orm": "^0.45.4",
     "express": "^4.21.2",
